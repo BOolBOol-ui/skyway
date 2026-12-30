@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyWay – Book Flights Worldwide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">✈ Sky<span>Way</span></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#offers">Offers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg active" id="bgA"></div>
+    <div class="hero-bg" id="bgB"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1 id="heroTitle">Fly to Egypt</h1>
+      <p id="heroTagline">Walk in the footsteps of the pharaohs.</p>
+
+      <!-- SEARCH FORM -->
+      <form class="search-box" id="searchForm" novalidate>
+        <div class="field"><label for="from">From</label>
+          <input id="from" type="text" placeholder="City or airport" value="Cairo"></div>
+        <div class="field"><label for="to">To</label>
+          <input id="to" type="text" placeholder="Destination" readonly></div>
+        <div class="field"><label for="depart">Departure</label>
+          <input id="depart" type="date"></div>
+        <div class="field"><label for="ret">Return</label>
+          <input id="ret" type="date"></div>
+        <div class="field"><label for="pax">Passengers</label>
+          <input id="pax" type="number" min="1" max="9" value="1"></div>
+        <div class="field"><label for="cabin">Class</label>
+          <select id="cabin">
+            <option value="Economy">Economy</option>
+            <option value="Business">Business</option>
+            <option value="First">First</option>
+          </select></div>
+        <button type="submit" class="btn btn-primary">Search Flights</button>
+        <p class="form-error" id="formError"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section class="section" id="destinations">
+    <h2 class="section-title">Popular <span>Destinations</span></h2>
+    <p class="section-sub">Pick a country and watch the world change.</p>
+    <div class="cards" id="countryCards"></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section results" id="results" hidden>
+    <h2 class="section-title">Available <span>Flights</span></h2>
+    <p class="section-sub" id="resultsSub"></p>
+    <div class="flights" id="flightList"></div>
+  </section>
+
+  <!-- OFFERS -->
+  <section class="section offers" id="offers">
+    <h2 class="section-title">Special <span>Offers</span></h2>
+    <div class="offer-grid">
+      <div class="offer"><span class="tag">-25%</span><h3>Early Bird</h3><p>Book 60 days ahead and save on every international route.</p></div>
+      <div class="offer"><span class="tag">-15%</span><h3>Family Pack</h3><p>Travelling with 4 or more? Kids fly at a reduced fare.</p></div>
+      <div class="offer"><span class="tag">2×</span><h3>Double Miles</h3><p>Earn double SkyWay miles on all Business class tickets.</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div><div class="logo">✈ Sky<span>Way</span></div>
+        <p>Your trusted partner for flights to every corner of the globe.</p></div>
+      <div><h4>Contact</h4>
+        <p>📧 support@skyway.example</p><p>📞 +20 100 000 0000</p><p>📍 Minya, Egypt</p></div>
+      <div><h4>Follow us</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="YouTube">▶</a>
+        </div></div>
+    </div>
+    <p class="copy">© 2026 SkyWay. All rights reserved.</p>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div id="bookingStep">
+        <h3>Complete your booking</h3>
+        <p class="modal-summary" id="modalSummary"></p>
+        <form id="bookingForm" novalidate>
+          <div class="field dark"><label for="pName">Full name</label><input id="pName" type="text"></div>
+          <div class="field dark"><label for="pEmail">Email</label><input id="pEmail" type="email"></div>
+          <div class="field dark"><label for="pPhone">Phone</label><input id="pPhone" type="tel"></div>
+          <p class="form-error" id="bookingError"></p>
+          <button type="submit" class="btn btn-primary full">Confirm Booking</button>
+        </form>
+      </div>
+      <div id="successStep" hidden>
+        <div class="check">✓</div>
+        <h3>Booking confirmed!</h3>
+        <p>Your reference number</p>
+        <div class="ref" id="refNumber"></div>
+        <p class="modal-summary" id="successSummary"></p>
+        <button class="btn btn-primary full" id="doneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
